@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog-bucketlist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: Arial, sans-serif;
+        }
+
+        .video-container {
+            position: relative;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .content-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px;
+            background: rgba(10, 10, 10, 0.5); /* Slight overlay for text readability */
+            color: white;
+        }
+
+       
+
+        #first {
+            position: absolute;
+            top: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 8rem;
+            font-weight: bold;
+        }
+
+        .blog-content {
+          margin-top: 170px;
+          margin-left: 50px;
+          font-size: 13px;
+
+        }
+
+        .blog-content h3 {
+            font-size: 17px;
+            text-align: center;
+            margin-left: 200px;
+            font-weight: lighter;
+            animation: scroll 10s linear infinite;
+            
+        }
+        @keyframes scroll {
+            0% {
+                transform: translateX(-100%); /* Start off-screen left */
+            }
+            100% {
+                transform: translateX(100%); /* Move off-screen right */
+            }
+        }
+.highlight {
+    color: red;
+    font-weight: bold;
+}
+
+.highlight2 {
+    color: red;
+}
+       
+    </style>
+</head>
+<body>
+    <div class="video-container">
+            <video autoplay muted loop>
+            <source src="video2.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+            </video>
+        
+        <div class="content-overlay">
+            <h1 id="first">BUCKETLIST</h1>
+            <div class="blog-content">
+            <h1>What <i><span class="highlight2">BucketList</span></i> Serves <br>you?</h1><br>
+            <p>Transform your living spaces with our curated collection of home décor at BucketList. We offer a<br> wide range of products, including stylish furniture, elegant wall art, cozy textiles, and unique decorative<br> accessories to suit every taste. Our platform provides an intuitive shopping experience with<br> detailed product descriptions, high-quality images, and customer reviews to help you make the<br> perfect choice. Enjoy exclusive discounts, fast shipping, and exceptional customer service to enhance<br> your shopping journey. Redefine your home's ambiance with our premium and affordable<br> décor solutions today!</p>
+            <br><p>Discover seasonal collections and trending designs that keep your space fresh and inspiring all year round.<br> Our easy-to-navigate categories and personalized recommendations ensure you find exactly what<br> you’re looking for in no time. With sustainable and artisan-crafted options, we help you create a home that<br> reflects your style while supporting ethical practices.</p><br><br><br>
+            <h3><i>You take the first step, we’ll redesign the <span class="highlight">Horizon</span></i></h3>
+            
+        </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CartPage-bucketlist</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+  
+    #cart-container {
+      border: 1px solid #ccc;
+      padding: 10px;
+      border-radius: 5px;
+      
+    }
+    #cart-container h2 {
+        margin-top: 20px;
+        font-size: 30px;
+        color: #ffffff;
+        text-align: center;
+        font-weight:800 ;
+      }
+
+      #cart-container p{
+        font-size: 15px;
+        font-weight: 600;
+      }
+      header { 
+        background-color:rgb(69, 100, 118); 
+        background-size:contain;
+        background-position: center;
+        padding-left: 20px 20px; /* Adjust padding as needed */
+        color: white; /* Text color for better contrast */
+        text-align: left;
+        justify-content:left;
+        border-radius: 5px;
+      }
+    
+      #cart-message {
+      color: gray;
+      font-size: 18px;
+       }
+  
+       #cart-items {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+       gap: 20px;
+       margin-top: 20px;
+       }
+  
+      .cart-item {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease-in-out;
+      position: relative; /* Position for the remove button */
+      }
+
+     .cart-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+  
+       .cart-item img {
+        width: 100%;
+        height: auto;
+        border-radius: 5px;
+        object-fit: cover;
+        margin-bottom: 10px;
+        border: 2px solid rgb(255, 254, 254); /* Thin black border */
+        box-sizing: border-box;
+        }
+
+
+      .cart-item h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: black;
+      }
+  
+    /* Style for the remove button */
+    .remove-button {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: rgb(188, 20, 20);
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      border-radius: 10%;
+    }
+
+    .remove-button:hover {
+      background-color: rgb(184, 1, 1);
+    }
+  
+    button {
+      margin-top: 20px;
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      transition: background-color 0.3s ease-in-out;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #proceed-button {
+      position:fixed;
+      bottom: 20px; /* Distance from the bottom */
+      right: 20px; /* Distance from the right */
+      padding: 10px 15px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease-in-out;
+    }
+    
+    #proceed-button:hover {
+      background-color: #0056b3;
+    }
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <div id="cart-container">
+      <h2>VISIT YOUR CART</h2>
+      </div>
+  </header>
+  
+  <button id="add-product-button">Add Product</button>
+  <button id="proceed-button">Proceed</button>
+
+  <script>
+    document.getElementById('add-product-button').addEventListener('click', () => {
+      window.location.href = 'product.html';
+    });
+
+    document.getElementById('proceed-button').addEventListener('click', () => {
+      window.location.href = 'address.html';
+    });
+  
+    const cartContainer = document.getElementById('cart-container');
+  
+    // Retrieve cart data from localStorage
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  
+  // Function to calculate the total price
+  function calculateTotal(cart) {
+  return cart.reduce((sum, product) => sum + product.price, 0);
+  }
+
+  // Check if the cart is empty
+  if (cart.length === 0) {
+  cartContainer.innerHTML = `
+    <p>Your cart is empty!</p>
+  `;}
+  
+  else {
+   // Display each product in the cart
+    cart.forEach((product, index) => {
+    const productDiv = document.createElement('div');
+    productDiv.className = 'cart-item';
+    productDiv.innerHTML = `
+      <img src="${product.image}" alt="${product.name}" style="width: 100px; height: 100px;">
+      <h3><i>${product.name}</h3>
+      <p>Price: ₹${product.price}</p>
+      <p>Details: ${product.details || 'No details available'}</p>
+      <button class="remove-button" data-index="${index}">X</button> <!-- Remove button -->
+    `;
+
+
+    // Add the remove functionality
+    productDiv.querySelector('.remove-button').addEventListener('click', (e) => {
+      const productIndex = e.target.getAttribute('data-index');
+      // Remove the product from the cart array
+      cart.splice(productIndex, 1);
+      // Update the localStorage with the new cart
+      localStorage.setItem('cart', JSON.stringify(cart));
+      // Remove the product from the DOM dynamically
+      productDiv.remove();
+
+
+      // Recalculate and update the total price
+      updateTotalPrice();
+      });
+
+    cartContainer.appendChild(productDiv);
+    });
+
+  // Calculate and display the total price initially
+  updateTotalPrice();
+  }
+
+// Function to update the total price dynamically
+  function updateTotalPrice() {
+  const totalPrice = calculateTotal(cart);
+  const totalDiv = document.getElementById('total-price');
+
+  // If the total price div doesn't exist, create it
+  if (!totalDiv) {
+    const newTotalDiv = document.createElement('div');
+    newTotalDiv.id = 'total-price';
+    newTotalDiv.innerHTML = `<h4>Total Amount: ₹${totalPrice}</h4>`;
+    cartContainer.appendChild(newTotalDiv);
+  } else {
+    // Update the total price dynamically
+    totalDiv.innerHTML = `<h4>Total Amount: ₹${totalPrice}</h4>`;
+  }
+}
+
+   
+  </script>
+  
+</body>
+</html>

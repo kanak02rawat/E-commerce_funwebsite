@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>aboutthecompany-bucketlist</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .background-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .centered-content {
+      color: white;
+      text-align: center;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.5rem;
+      margin-left: 30px;
+      margin-right: 30px;
+    }
+
+    /* Optional: Add a background overlay for better text readability */
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4); /* Semi-transparent black */
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <video autoplay muted loop class="background-video">
+    <source src="video1.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="centered-content">
+    <h1>BUCKETLIST</h1>
+    <p>BucketList is a leading e-commerce company specializing in premium, trendy, and classy home decor products. <br> Our mission is to transform your living spaces with unique, stylish, and high-quality pieces that reflect your personality <br> and taste. Whether you're looking to add a touch of elegance to your bedroom, a modern vibe to your living room, or create a cozy atmosphere in your office, we offer a wide range of home decor items to meet all your needs.
+
+        At BucketList, we understand that decor is not just about aesthetics—it's about creating an environment that enhances your lifestyle. Our carefully curated collection includes everything from sophisticated furniture and wall art to eye-catching vases, lighting, and accessories. We source products from top designers and trusted manufacturers to ensure the highest level of craftsmanship and quality.
+        
+        We believe that everyone deserves a beautiful and comfortable home, and our goal is to make high-end decor accessible to all. With an easy-to-use online platform, secure payment options, and fast, reliable shipping, shopping with BucketList is both convenient and enjoyable.
+        
+        Customer satisfaction is at the heart of our business. Our dedicated support team is always available to assist you, whether you're seeking styling advice or need help with your order. Explore our collection today and elevate your home with BucketList’s premium decor pieces.
+    
+At BucketList, we are constantly evolving to stay ahead of the latest trends in interior design, bringing fresh and innovative products to our customers. Our selection is updated regularly, ensuring that you always have access to the most stylish and on-trend pieces available. Whether you're redecorating a single room or giving your entire home a makeover, our diverse collection is designed to suit various <br>tastes and preferences.
+
+.</p>
+  </div>
+</body>
+</html>

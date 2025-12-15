@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BucketList.project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <link
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+  rel="stylesheet"
+/>
+<div class="home-page">
+    <h1>BUCKETLIST</h1>
+  </div>
+
+  <nav class="navbar">
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#about-us">About Us</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="product.html">Products</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="service.html">Customer Services</a></li>
+    </ul>
+  </nav>
+
+  <section>
+    <div class="info">
+      <h1>New Arrivals</h1>
+      <p>Welcome to the latest collection of our thoughtfully curated products, designed to elevate <br> your lifestyle and meet your everyday needs. From cutting-edge gadgets and fashion-forward <br>apparel to home essentials and exclusive limited-edition items, our new arrivals showcase a <br>blend of innovation, quality, and style. Each product is carefully selected to bring you a unique <br> experience, ensuring you stay ahead of trends while enjoying unparalleled value. Don’t miss out <br> on these exciting additions—explore our new arrivals today and find your next favorite item!</p>
+    </div>
+
+    <div class="main-image-container">
+      <div class="main-img">
+        <img src="main.jpg" alt="main-img" class="main-image">
+      </div>
+      <div class="main-img">
+        <img src="main-2.jpg" alt="main-img" class="main-image">
+      </div>
+      <div class="main-img">
+        <img src="main-3.jpg" alt="main-img" class="main-image">
+      </div>
+      <div class="main-img">
+        <img src="main-4.jpg" alt="main-img" class="main-image">
+      </div>
+    </div>
+  </section>
+
+  <section id ="about-us">
+    <h1>About Us</h1>
+    <div class="about-content">
+      <div class="left-content">
+        <p><strong>Location :</strong> D - 63 Saraswati Vihar, <br> sector - 63 NOIDA (201301) <br> Near Indus Valley School</p><br>
+        <p><strong>Contact :</strong> 091+ 7827851093</p>
+      </div>
+      <div class="right-content">
+        <p><strong>Email :</strong> support@bucketlist.com</p><br>
+        <p><strong>Developers :</strong><li> Atul Gusain </li> <br> <li>Kanak Rawat</li> <br><li>Saurav Rajput</li></p><br>
+        <p><a href="company.html" target="_blank">About Our Company</a></p>
+      </div>
+      <div class="right-content">
+        <p><strong>Company Blog :</strong></p><a href="blog.html" > Click here </a><br>
+        <p><strong>Social Media :</strong></p><br>
+        <div class="social-icons">
+          <a href="https://www.youtube.com/feed/you" target="_blank" class="social-link">
+            <i class="fab fa-youtube"></i> Youtube
+          </a><br>
+          <a href="https://twitter.com" target="_blank" class="social-link">
+            <i class="fab fa-twitter"></i> Twitter
+          </a><br>
+          <a href="https://instagram.com" target="_blank" class="social-link">
+            <i class="fab fa-instagram"></i> Instagram
+          </a><br>
+        </div>
+      </div>
+     </div>
+  </section>
+  
+
+  <script>
+    const images = document.querySelectorAll(".main-img");
+    let currentIndex = 0;
+
+    function showNextImage() {
+      // Hide the current image
+      images[currentIndex].classList.remove("active");
+
+      // Move to the next image (or loop back to the first one)
+      currentIndex = (currentIndex + 1) % images.length;
+
+      // Show the next image
+      images[currentIndex].classList.add("active");
+    }
+
+    // Set the first image as active initially
+    images[currentIndex].classList.add("active");
+
+    // Change images every 3 seconds
+    setInterval(showNextImage, 2000);
+  </script>
+
+</body>
+</html>

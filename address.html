@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>address-bucketlist</title>
+  <style>
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-image: url(front.png);
+    }
+
+    h2 {
+        color: white;
+        text-align: center;
+        font-size:xx-large;
+    }
+
+    form {
+      max-width: 450px;
+      margin: 0 auto;
+      border: 1px solid #ccc;
+      padding: 40px;
+      border-radius: 8px;
+      background-color: rgba(29, 47, 25, 0.8);
+      box-shadow: #000000;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: white;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .optional {
+      font-size: 14px;
+      color: rgb(184, 180, 180);
+      font-weight: normal;
+    }
+
+    #red {
+        color: red;
+    }
+
+  </style>
+</head>
+
+<body>
+  <form id="user-form">
+    <h2>Shipping Details</h2>
+
+    <label for="name">Name <span id="red">(required)</span></label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="phone">Phone Number<span id="red"> (required)</span></label>
+    <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" title="Enter a 10-digit phone number">
+
+    <label for="address">Address <span id="red">(required)</span></label>
+    <textarea id="address" name="address" rows="3" required></textarea>
+
+    <label for="locality">Nearby Locality <span class="optional">(optional)</span></label>
+    <input type="text" id="locality" name="locality">
+
+    <label for="landmark">Landmark <span class="optional">(optional)</span></label>
+    <input type="text" id="landmark" name="landmark">
+
+    <button type="submit" id="proceed-2" >Proceed</button>
+  </form>
+
+  <script>
+    document.getElementById('user-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData.entries());
+
+      console.log('Form Data Submitted:', data);
+      alert('Form submitted successfully!');
+    });
+
+    document.getElementById('proceed-2').addEventListener('click', () => {
+        window.location.href = 'payment.html';
+      });
+  </script>
+  
+</body>
+</html>
